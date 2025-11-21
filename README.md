@@ -12,26 +12,28 @@ OAuth (Open Authorization) allows users to log in securely using their Google ac
 ### ✔ Steps Followed
 
 1. **Created a virtual environment** and installed required packages:
+ ```
    - flask  
    - authlib  
    - requests  
    - python-dotenv  
-
-2. **Created a project in Google Cloud Console** (console.cloud.google.com) with the name `oAuthClient`.  
+```
+2.  **Created a virtual environment** using ``` python -m venv formulaqenv ```
+3. **Created a project in Google Cloud Console** (console.cloud.google.com) with the name `oAuthClient`.  
    Generated **Client ID** and **Client Secret** by providing:
    - Authorized redirect URL: `http://127.0.0.1:5000/authorize`  
    - Local URL: `http://127.0.0.1:5000/`
 
-3. **Enabled access** to basic profile data such as name, email, and profile picture.
+4. **Enabled access** to basic profile data such as name, email, and profile picture.
 
-4. **Created a homepage route** that calculates the current time and sends the data to `index.html` using `render_template`.
+5. **Created a homepage route** that calculates the current time and sends the data to `index.html` using `render_template`.
 
-5. **Handled user authorization** using Authlib.  
+6. **Handled user authorization** using Authlib.  
    Once logged in, the app receives user info and displays it on the UI.
 
-6. **Added a sign-out button**, which clears the session and updates the time display after logout.
+7. **Added a sign-out button**, which clears the session and updates the time display after logout.
 
-7. Used **dotenv** to store the Client ID and Client Secret inside a `.env` file.  
+8. Used **dotenv** to store the Client ID and Client Secret inside a `.env` file.  
    The `.env` file is added to `.gitignore` to prevent exposing sensitive keys.
 
 ---
@@ -71,36 +73,37 @@ Using a POST method in the homepage route, the value is used to generate a **dia
 ---
 
 ## 🔹 Example Pattern (Input: 5)
-
+```
   F
  O-M
 RMULA
  M-L
   U
-
+```
 
 ### Explanation:
 
 - The first line always begins with **F**
 - .If we see the edges only the first three edges are sequential as explained above
-
+```
   F
  O
 R
  M  L
   U
-
+```
 - The top right edge contain letters in sequence by skipping 2 at a time
-
+```
   F
    M
     A
+```
 - The even lines are filled with dashes and odd lines are filled with letters starting at the line number
 
  R MUL A (This is third line and M is the Third element in that string so filled with MUL)
 
 # Project Structure
-
+```
 /project
 │── app.py
 │── requirements.txt
@@ -108,7 +111,7 @@ R
 │── /templates
 │     └── index.html
 
-
+```
 #🚀 How to Run the Project
 
 - Clone the repository
@@ -116,18 +119,21 @@ R
 - Create and activate a virtual environment
 
 #Install dependencies:
+```
 
  pip install -r requirements.txt
 
-
+```
 - Add your Google OAuth keys to the .env file
 
 - Run the Flask application:
-
+```
 Python app.py
-
+```
 
 Open in browser:
+```
 http://127.0.0.1:5000
+```
 
  
