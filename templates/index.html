@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Google Login Demo</title>
+  <title>FormulaQ-Swatej</title>
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -10,51 +10,124 @@
       margin: 0;
       padding: 40px;
       display: flex;
-      justify-content: center;
-    }
-    .card {
-      background: #fff;
-      padding: 30px 40px;
-      border-radius: 16px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
-      display: flex;
+      flex-direction: column;   
       align-items: center;
-      gap: 24px;
-      max-width: 650px;
-      width: 100%;
+      justify-content: center;
+      gap: 24px; 
+      flex-wrap: wrap;
     }
+
+    .card {
+        background: #fff;
+        padding: 30px 40px;
+        border-radius: 0;                     /* remove rounded corners */
+        box-shadow: none;                     /* optional */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        flex-direction: column; 
+                      /* stack internal content */
+    }
+    
     .avatar {
-      width: 120px;
-      height: 120px;
+      width: 80px;
+      height: 80px;
       border-radius: 50%;
       object-fit: cover;
     }
+
     h2 {
       margin: 0 0 8px;
       font-size: 24px;
       color: #404040;
     }
+
+    h3 {
+      margin-top: 24px;
+      margin-bottom: 8px;
+      font-size: 20px;
+      color: #333;
+    }
+
     p {
       margin: 4px 0;
       font-size: 16px;
       color: #555;
     }
+
     a.signout {
       color: #3367d6;
       text-decoration: none;
       margin-left: 8px;
     }
+
     a.signout:hover {
       text-decoration: underline;
     }
+
     .google-btn {
       display: inline-block;
     }
+
     .google-btn img {
       height: 50px;
     }
+
     .center {
       text-align: center;
+      justify-content: center;
+    }
+
+    .phase2-form {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .phase2-form label {
+      font-size: 14px;
+      color: #333;
+    }
+
+    .phase2-form input[type="number"] {
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+      width: 120px;
+    }
+
+    .phase2-form button {
+      padding: 8px 16px;
+      border-radius: 6px;
+      border: none;
+      background-color: #3367d6;
+      color: #fff;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .phase2-form button:hover {
+      background-color: #2851a3;
+    }
+
+    .output-box {
+      background: #000;
+      color: #0f0;
+      padding: 20px;
+      font-size: 20px;
+      font-family: "Courier New", monospace;
+      white-space: pre;
+      overflow-x: auto;
+      border-radius: 12px;
+      margin-top: 12px;
+      width: 100%;
+      display: block;
+      line-height: 1.3;
+      box-sizing: border-box;
     }
   </style>
 </head>
@@ -73,18 +146,54 @@
       </div>
     </div>
   {% else %}
+    <!-- Logged-in card -->
     <div class="card">
-      {% if user.picture %}
-        <img class="avatar" src="{{ user.picture }}" alt="Profile picture" />
-      {% endif %}
+    {% if user.picture %}
+      <img class="avatar" src="{{ user.picture }}" alt="Profile picture" />
+    {% endif %}
 
       <div>
         <h2>
           Hello {{ user.name }}
           <a class="signout" href="{{ url_for('logout') }}">[Sign out]</a>
         </h2>
-        <p>You are signed in with the email {{ user.email }}</p>
+        <p>You are signed in with the email <strong>{{ user.email }}</strong></p>
         <p>Current Indian time: <strong>{{ india_time }}</strong></p>
+      </div>
+    </div>
+
+    <!-- Phase 2 card -->
+    <div class="card">
+      <div style="width: 100%;">
+        <h2>Phase 2: Printing Design</h2>
+        <p>Enter number of lines to print a design.</p>
+
+        <form method="post" class="phase2-form" action="{{ url_for('homepage') }}">
+        <label for="num_lines">Number of Lines (1–100):</label>
+        <input
+            type="number"
+            id="num_lines"
+            name="num_lines"
+            min="1"
+            max="100"
+            required
+            value="{{ user_input_value if user_input_value is not none else '' }}"
+        />
+        <button type="submit">Display</button>
+        </form>
+
+        {% if error %}
+        <p style="color:red;">{{ error }}</p>
+        {% endif %}
+
+        {% if design_output %}
+        <h3>Output:</h3>
+        {% if user_input_value is not none %}
+            <p><strong>You entered: {{ user_input_value }}</strong></p>
+        {% endif %}
+        <pre class="output-box">{{ design_output }}</pre>
+        {% endif %}
+
       </div>
     </div>
   {% endif %}
