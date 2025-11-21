@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Google Login Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      margin: 0;
+      padding: 40px;
+      display: flex;
+      justify-content: center;
+    }
+    .card {
+      background: #fff;
+      padding: 30px 40px;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      max-width: 650px;
+      width: 100%;
+    }
+    .avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    h2 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      color: #404040;
+    }
+    p {
+      margin: 4px 0;
+      font-size: 16px;
+      color: #555;
+    }
+    a.signout {
+      color: #3367d6;
+      text-decoration: none;
+      margin-left: 8px;
+    }
+    a.signout:hover {
+      text-decoration: underline;
+    }
+    .google-btn {
+      display: inline-block;
+    }
+    .google-btn img {
+      height: 50px;
+    }
+    .center {
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  {% if not user %}
+    <div class="card center">
+      <div style="width: 100%;">
+        <h2>Phase 1: Authentication</h2>
+        <p>Click below to sign in with Google using OAuth.</p>
+        <a class="google-btn" href="{{ url_for('login') }}">
+          <img
+            alt="Sign in with Google"
+            src="https://developers.google.com/identity/images/btn_google_signin_dark_normal_web.png"
+          />
+        </a>
+      </div>
+    </div>
+  {% else %}
+    <div class="card">
+      {% if user.picture %}
+        <img class="avatar" src="{{ user.picture }}" alt="Profile picture" />
+      {% endif %}
+
+      <div>
+        <h2>
+          Hello {{ user.name }}
+          <a class="signout" href="{{ url_for('logout') }}">[Sign out]</a>
+        </h2>
+        <p>You are signed in with the email {{ user.email }}</p>
+        <p>Current Indian time: <strong>{{ india_time }}</strong></p>
+      </div>
+    </div>
+  {% endif %}
+</body>
+</html>
